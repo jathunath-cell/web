@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canada Cases Map Widget</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .map-container { position: relative; width: 800px; height: 600px; }
+        .map { width: 100%; height: 100%; background-image: url('path_to_your_map_image'); background-size: cover; }
+        .tooltip { position: absolute; background: rgba(255, 255, 255, 0.8); border: 1px solid #ccc; border-radius: 5px; padding: 5px; display: none; }
+    </style>
+</head>
+<body>
+    <h1>Canada Map - Case Percentages by Province</h1>
+    <div class="map-container">
+        <div class="map" id="map"></div>
+        <div class="tooltip" id="tooltip"></div>
+    </div>
+
+    <script>
+        const data = {
+            "Ontario": 25,
+            "Quebec": 20,
+            "British Columbia": 15,
+            "Alberta": 18,
+            "Nova Scotia": 12,
+            "New Brunswick": 10,
+            "Saskatchewan": 8,
+            "Manitoba": 9,
+            "Prince Edward Island": 5,
+            "Newfoundland and Labrador": 3,
+            "Yukon": 2,
+            "Northwest Territories": 1,
+            "Nunavut": 0
+        };
+
+        const provinces = Object.keys(data).sort((a, b) => data[b] - data[a]); // Sort data from highest to lowest
+
+        const tooltip = document.getElementById('tooltip');
+        // Implement your interactive map logic here to use the `provinces`, showing tooltips based on the `data`
+
+        // For this example, just logging it
+        console.log(provinces, data);
+    </script>
+</body>
+</html>
